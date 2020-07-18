@@ -23,6 +23,7 @@ Each message as a `msgid` which is a globally unique identifier. When the client
 ```
 {
   "type": "COMMAND",
+  "route": String
   "msgid": String,
   "dialog": String,
   "seq": 1,
@@ -30,6 +31,8 @@ Each message as a `msgid` which is a globally unique identifier. When the client
   "payload": Object
 }
 ```
+The `route` attribute is used on the server side to send the command to the correct service for handling. In a simple application there might only be a single service, but in moderately complex apps or larger there will probably be multiple services.
+
 Of particular significance here is the `dialog` attribute. For the `COMMAND` message alone, the `dialog` attribute is the same as its `msgid`. Once the server receives the `COMMAND` it is used to tag each response message that is sent back. Each message that is tagged with the same `dialog` belongs to the same "command-response dialog" of messages.
 
 The `seq` (or sequence) value is also of significance. For the `COMMAND` message it is always 1, but the sequence numbers for the collection of messages in a conversation with the same `msgid` can be used to ensure that the ordering of the messages is correct.

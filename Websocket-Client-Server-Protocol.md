@@ -86,3 +86,20 @@ Options for the DONE message are always the same as the options of the last even
   "payload": Object
 }
 ```
+
+# Example Dialogs
+
+## The simplest successful dialog
+[[images/COMMAND-ACK-DONE.png]]
+
+## A dialog with multiple events
+[[images/COMMAND-ACK-EVENTs-DONE.png]]
+
+## Error on validating the command sent
+[[images/COMMAND-ERROR.png]]
+
+## Error during processing of the command
+[[images/COMMAND-ACK-ERROR.png]]
+
+# Client Logic
+[[images/Events-client-logic.png]]

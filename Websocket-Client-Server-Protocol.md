@@ -45,6 +45,7 @@ The `command` attribute indicates the type of the command and is used on the ser
   "seq": 2,
 }
 ```
+Receiving the `ACK` message indicates that the server has received and validated the `COMMAND` and that the system is now going to try and process the instruction. It is somewhat similar in meaning to an `HTTP 202 ACCEPTED` or a `SIP TRYING` message.
 
 ### EVENT
 ```

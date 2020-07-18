@@ -4,15 +4,11 @@ The client and server exchange a series of defined messages over an established 
 
 It's important to note that none of these messages describe the domain at all. They wrap the domain commands and domain events but are not themselves concerned at all with any specifics of the domain logic. These messages are purely for the proper functioning of the "transport layer", i.e. how domain commands and domain events are accurately exchanged between a client and a server over a websocket connection.
 
-## COMMAND (client)
-
-## ACK (server)
-
-## EVENT (server)
-
-## DONE (server)
-
-## ERROR (server)
+1. COMMAND (client)
+2. ACK (server)
+3. EVENT (server)
+4. DONE (server)
+5. ERROR (server)
 
 ## Message schemas - client-side
 [@TODO properly define these with JSON Schema](https://github.com/orgs/Eventz-Framework/projects/1#card-42113624)

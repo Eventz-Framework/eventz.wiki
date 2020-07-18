@@ -69,7 +69,9 @@ Receiving the `ACK` message indicates that the server has received and validated
   "events": Array of Strings
 }
 ```
-Options for the DONE message is always the same as the options of the last event in the series.
+The `events` array is an array of `msgid` strings. This is used to make sure that all of the `events` the server sent have actually been received by the client.
+
+Options for the DONE message are always the same as the options of the last event in the series - they are just reproduced here as a convenience (it's arguably slightly easier to just read the `DONE` message rather than the last `EVENT`).
 
 ### ERROR
 ```

@@ -1,0 +1,1 @@
+[[images/example-CQRS-architecture.png]]

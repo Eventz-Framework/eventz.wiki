@@ -55,7 +55,9 @@ Receiving the `ACK` message indicates that the server has received and validated
   "msgid": String,
   "dialog": String,
   "seq": Integer,
-  "options": Array of Strings
+  "options": Array of Strings,
+  "event": String,
+  "payload": Object
 }
 ```
 

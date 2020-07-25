@@ -19,7 +19,7 @@ Each message as a `msgid` which is a globally unique identifier. When the client
 ```
 {
   "type": "COMMAND",
-  "route": String
+  "route": String,
   "msgid": String,
   "dialog": String,
   "seq": 1,
@@ -39,6 +39,7 @@ The `command` attribute indicates the type of the command and is used on the ser
 ```
 {
   "type": "ACK",
+  "route": String,
   "msgid": String,
   "dialog": String,
   "seq": 2,
@@ -50,6 +51,7 @@ Receiving the `ACK` message indicates that the server has received and validated
 ```
 {
   "type": "EVENT",
+  "route": String,
   "msgid": String,
   "dialog": String,
   "seq": Integer,
@@ -61,6 +63,7 @@ Receiving the `ACK` message indicates that the server has received and validated
 ```
 {
   "type": "DONE",
+  "route": String,
   "msgid": String,
   "dialog": String,
   "seq": Integer,
@@ -76,6 +79,7 @@ Options for the DONE message are always the same as the options of the last even
 ```
 {
   "type": "ERROR",
+  "route": String,
   "msgid": String,
   "dialog": String,
   "seq": Integer,

@@ -75,10 +75,10 @@ The `events` array is an array of `msgid` strings. This is used to make sure tha
 
 Options for the DONE message are always the same as the options of the last event in the series - they are just reproduced here as a convenience (it's arguably slightly easier to just read the `DONE` message rather than the last `EVENT`).
 
-### ERROR
+### ERR
 ```
 {
-  "type": "ERROR",
+  "type": "ERR",
   "route": String,
   "msgid": String,
   "dialog": String,

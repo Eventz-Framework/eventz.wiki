@@ -8,7 +8,7 @@ It's important to note that none of these messages describe the domain at all. T
 2. ACK (server)
 3. EVENT (server)
 4. DONE (server)
-5. ERROR (server)
+5. ERR (server)
 
 ## Message schemas - client-side
 [@TODO properly define these with JSON Schema](https://github.com/orgs/Eventz-Framework/projects/1#card-42113624)

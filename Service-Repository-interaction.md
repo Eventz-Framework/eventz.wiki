@@ -1,0 +1,1 @@
+[[images/example-performing-action-on-existing-aggregate.png]]

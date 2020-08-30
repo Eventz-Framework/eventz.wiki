@@ -1,0 +1,1 @@
+[[images/anatomy-of-a-message.png]]

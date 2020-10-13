@@ -1,14 +1,15 @@
 # Messages
 
-The client and server exchange a series of defined messages over an established websocket connection. The client only ever sends a single type of message, the Command message. With the `COMMAND` message a client is able to instruct the server to perform some kind of action. In response, the server will reply with one or more messages. The different types of messages are briefly explained below.
+The clients and server exchange a series of defined messages over an established websocket connection. The client only ever sends a single type of message, the Command message. With the `COMMAND` message a client is able to instruct the server to perform some kind of action. In response, the server will reply with one or more messages. The different types of messages are briefly explained below.
 
 It's important to note that none of these messages describe the domain at all. They wrap the domain commands and domain events but are not themselves concerned at all with any specifics of the domain logic. These messages are purely for the proper functioning of the "transport layer", i.e. how domain commands and domain events are accurately exchanged between a client and a server over a websocket connection.
 
 1. COMMAND (client)
 2. ACK (server)
-3. EVENT (server)
-4. DONE (server)
-5. ERR (server)
+3. NOTIFY (server)
+4. EVENT (server)
+5. DONE (server)
+6. ERR (server)
 
 ## Message schemas - client-side
 [@TODO properly define these with JSON Schema](https://github.com/orgs/Eventz-Framework/projects/1#card-42113624)
@@ -46,6 +47,18 @@ The `command` attribute indicates the type of the command and is used on the ser
 }
 ```
 Receiving the `ACK` message indicates that the server has received and validated the `COMMAND` and that the system is now going to try and process the instruction. It is somewhat similar in meaning to an `HTTP 202 ACCEPTED` or a `SIP TRYING` message.
+
+### NOTIFY
+```
+{
+  "type": "NOTIFY",
+  "route": String,
+  "msgid": String,
+  "dialog": String,
+  "seq": 2,
+}
+```
+The `NOTIFY` event is the equivalent of the `ACK` event for the other subscribed clients that did not emit the `COMMAND` message. On the client side, receiving a `NOTIFY` event begins a new dialog and is equivalent to the `COMMAND + ACK` messages that the client emitting the original `COMMAND` handles. It's the `NOTIFY` message that ensures all subscribed clients are updated about what other clients are doing to modify the shared state.
 
 ### EVENT
 ```
